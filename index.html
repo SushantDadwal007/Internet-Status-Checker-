@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internet Status Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow" id="bgGlow"></div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="logo-text">NetPulse</span>
+      </div>
+      <div class="live-badge" id="liveBadge">
+        <span class="live-dot"></span> LIVE
+      </div>
+    </header>
+
+    <!-- Main Status Card -->
+    <main class="main">
+      <div class="status-card" id="statusCard">
+
+        <!-- Signal rings -->
+        <div class="signal-rings" id="signalRings">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <div class="status-core" id="statusCore">
+            <svg id="statusIcon" class="status-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Online icon (wifi) -->
+              <g id="iconOnline" class="icon-group">
+                <path d="M30 42a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="currentColor"/>
+                <path d="M20 34c2.7-2.7 6.3-4 10-4s7.3 1.3 10 4" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M13 27c4.7-4.7 11-7 17-7s12.3 2.3 17 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+                <path d="M6 20c6.7-6.7 15.6-10 24-10s17.3 3.3 24 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.3"/>
+              </g>
+              <!-- Offline icon (no wifi) -->
+              <g id="iconOffline" class="icon-group hidden">
+                <path d="M30 42a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="currentColor"/>
+                <path d="M20 34c2.7-2.7 6.3-4 10-4s7.3 1.3 10 4" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.3"/>
+                <path d="M10 10L50 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+              <!-- Checking icon (spinner segments) -->
+              <g id="iconChecking" class="icon-group">
+                <circle cx="30" cy="30" r="18" stroke="currentColor" stroke-width="3" stroke-dasharray="28 84" fill="none" stroke-linecap="round">
+                  <animateTransform attributeName="transform" type="rotate" from="0 30 30" to="360 30 30" dur="1s" repeatCount="indefinite"/>
+                </circle>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Status Text -->
+        <div class="status-text-group">
+          <div class="status-label" id="statusLabel">Checking Connection</div>
+          <div class="status-sublabel" id="statusSublabel">Analyzing your network...</div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+          <div class="stat-box" id="statPing">
+            <div class="stat-value" id="pingVal">—</div>
+            <div class="stat-key">Ping</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box" id="statQuality">
+            <div class="stat-value" id="qualityVal">—</div>
+            <div class="stat-key">Quality</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <div class="stat-value" id="checksVal">0</div>
+            <div class="stat-key">Checks</div>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button class="check-btn" id="checkBtn" onclick="manualCheck()">
+          <span class="btn-inner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
+            </svg>
+            Check Now
+          </span>
+        </button>
+
+      </div>
+
+      <!-- History Panel -->
+      <div class="history-panel">
+        <div class="history-header">
+          <span class="history-title">Recent Activity</span>
+          <span class="history-count" id="historyCount">0 events</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">No events yet — checking now...</div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="lastChecked">Last checked: —</span>
+      <span class="footer-sep">·</span>
+      <span>Auto-refresh every 5s</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
